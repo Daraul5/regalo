@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Maia</title>
+    <style>
+        /* Reseteo básico y fondo negro */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: black;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+        }
+
+        /* Estilo del botón inicial */
+        #btn-iniciar {
+            background: none;
+            border: 2px solid purple;
+            color: purple;
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            font-family: 'Courier New', Courier, monospace;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        #btn-iniciar:hover {
+            background: purple;
+            color: black;
+        }
+
+        /* Estilo del texto morado */
+        #mensaje {
+            color: purple;
+            font-size: 2.5rem;
+            font-weight: bold;
+            white-space: nowrap;
+            border-right: 3px solid purple;
+            padding-right: 5px;
+            animation: parpadeo 0.8s infinite;
+            display: none; /* Oculto hasta que presione el botón */
+        }
+
+        /* Animación del cursor parpadeante */
+        @keyframes parpadeo {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: purple; }
+        }
+        
+        .ocultar-cursor {
+            border-right: none !important;
+            animation: none !important;
+        }
+
+        /* Ajustes para que se vea perfecto en celulares */
+        @media (max-width: 600px) {
+            #mensaje {
+                font-size: 1.5rem;
+                white-space: normal;
+                text-align: center;
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- El archivo de audio (debes poner tu archivo mp3 en la misma carpeta) -->
+    <audio id="musica" loop>
+        <!-- Reemplaza 'wonderwall.mp3' con el nombre exacto de tu archivo -->
+        <source src="wonderwall.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="btn-iniciar">Toca para empezar</button>
+    <div id="mensaje"></div>
+
+    <script>
+        const textoCompleto = "¡Qué linda eres, Maia!";
+        const contenedor = document.getElementById('mensaje');
+        const btnIniciar = document.getElementById('btn-iniciar');
+        const musica = document.getElementById('musica');
+        let indice = 0;
+
+        // Función que arranca todo
+        btnIniciar.addEventListener('click', () => {
+            // Ocultar botón y mostrar contenedor de texto
+            btnIniciar.style.display = 'none';
+            contenedor.style.display = 'block';
+            
+            // Iniciar música
+            musica.play();
+
+            // Empezar a escribir después de un pequeño retraso
+            setTimeout(escribirTexto, 500);
+        });
+
+        function escribirTexto() {
+            if (indice < textoCompleto.length) {
+                contenedor.textContent += textoCompleto.charAt(indice);
+                indice++;
+                setTimeout(escribirTexto, 100); 
+            } else {
+                setTimeout(() => {
+                    contenedor.classList.add('ocultar-cursor');
+                }, 3000);
+            }
+        }
+    </script>
+
+</body>
+</html>
