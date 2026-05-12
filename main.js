@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const contenedorTexto = document.getElementById('texto-escrito');
 
     // AQUÍ VA TU MENSAJE
-    const mensaje = "Hola mi vida maia\n\nHice esto especialmente para ti.\n\nQuería decirte que me pareces una chica increíble y realmente me conquistas mas cada dia que pasa, vives en mi mente, vives en mi alma y vives en mi corazón.\n\nMe haces sentir tantas cosas todos los dias que vivo deseando verte cada dia mas, lucharé por consentirlo y haré que todos los dias sean especiales asi como tu haces los mios.\n\nEspero que te gusten estas flores <3.";
+    const mensaje = "Hola mi vida maia\n\nHice esto especialmente para ti.\n\nQuería decirte que me pareces una chica increíble y realmente me conquistas mas cada dia que pasa, vives en mi mente, vives en mi alma y vives en mi corazón.\n\nMe haces sentir tantas cosas todos los dias que vivo deseando verte cada dia mas, lucharé por conseguirlo y haré que todos los dias sean especiales asi como tu haces los mios.\n\nEspero que te gusten estas flores <3.";
     let indiceActual = 0;
     let estaEscribiendo = false;
 
